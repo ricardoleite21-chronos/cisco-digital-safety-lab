@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 250" role="img" aria-labelledby="title"><title id="title">Digital Safety Lab</title>
+<rect width="1100" height="250" rx="24" fill="#112942"/>
+<rect x="55" y="48" width="5" height="152" rx="2" fill="#67e8bf"/>
+<text x="88" y="82" fill="#67e8bf" font-size="20" font-family="system-ui,sans-serif" font-weight="700" letter-spacing="3">LABORATÓRIO DE PORTFÓLIO</text>
+<text x="86" y="145" fill="#f2f7ff" font-size="62" font-family="system-ui,sans-serif" font-weight="750">Digital Safety Lab</text>
+<text x="90" y="191" fill="#c0def3" font-size="26" font-family="system-ui,sans-serif">Práticas defensivas e cidadania digital</text>
+<path d="M930 48l63 26v45c0 40-27 67-63 85-36-18-63-45-63-85V74z" fill="#1c4261" stroke="#67e8bf" stroke-width="3"/>
+<path d="M898 122l20 21 44-47" fill="none" stroke="#67e8bf" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

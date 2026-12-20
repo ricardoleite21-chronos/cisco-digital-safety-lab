@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>Digital Safety Lab</title>
+<style>
+:root{font:1rem/1.6 system-ui,sans-serif;color:#102b44;background:#f1f6fb}
+*{box-sizing:border-box}main{max-width:64rem;margin:auto;padding:1rem 1.25rem 4rem}img{width:100%;height:auto;border-radius:1rem}
+p{max-width:68ch}article{margin-top:1.5rem;border:1px solid #b8ccdc;background:white;padding:1rem clamp(.8rem,3vw,2rem);border-radius:.85rem}
+h1{font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:0}h2{margin:.1rem 0}
+fieldset{border:0;border-top:1px solid #bdcedb;margin:1rem 0;padding:.4rem 0}legend{font-weight:700;max-width:100%;padding:0 .3rem 0 0}
+label{display:flex;align-items:baseline;gap:.6rem;padding:.35rem .55rem;margin:.22rem 0;background:#f1f6fb;border-radius:.4rem;cursor:pointer}
+button{font:inherit;font-weight:700;background:#194b70;color:white;border:0;padding:.65rem 1rem;border-radius:.4rem;margin:.5rem .5rem .5rem 0;cursor:pointer}
+button[type=reset]{background:#40566c}button:focus-visible,input:focus-visible,a:focus-visible,#summary:focus-visible{outline:3px solid #9b3b00;outline-offset:3px}
+.feedback{margin:.4rem 0 0}.feedback:not(:empty),#summary:not(:empty){border-left:4px solid #147d6c;padding:.4rem .7rem;background:#edf8f4}
+.credential{display:flex;gap:1rem;align-items:center;flex-wrap:wrap}.credential img{width:6rem;height:6rem;border-radius:.6rem}.credential p{margin:0}.credential a{color:#075581}
+</style></head><body><main>
+<img src="assets/banner.svg" alt=""><h1>Laboratório de segurança digital</h1>
+<p>Nove decisões em quatro módulos, baseadas na ementa de <cite>Digital Safety and Security Awareness</cite>. As atividades são autorais, sem afiliação à Cisco. Não há coleta de dados ou alteração de dispositivos.</p>
+<section class="credential" aria-label="Credencial oficial do autor">
+<a href="https://www.credly.com/badges/f3d0cb71-8ad0-47d9-a4e8-4ed5a642e6a6"><img src="assets/badge-cisco.png" alt="Badge oficial Digital Safety and Security Awareness, Cisco" width="96" height="96"></a>
+<div><p><strong>Digital Safety and Security Awareness</strong></p>
+<p>Cisco · 1º de outubro de 2026</p>
+<p><a href="https://www.credly.com/badges/f3d0cb71-8ad0-47d9-a4e8-4ed5a642e6a6">Verificar a credencial do autor no Credly</a></p></div></section>
+<noscript><p>Ative JavaScript para usar os exercícios interativos.</p></noscript>
+<form id="lab" hidden><div id="questions"></div>
+<button type="submit">Conferir respostas</button><button type="reset">Recomeçar</button>
+<p id="summary" role="status" tabindex="-1"></p></form>
+<script src="assets/questoes.js"></script>
+<script>
+'use strict';
+const quiz = document.getElementById('lab');
+const host = document.getElementById('questions');
+const summary = document.getElementById('summary');
+const messages = new Map();
+function el(tag,text) {
+  const v = document.createElement(tag);
+  if (text !== undefined) v.textContent = text;
+  return v;
+}
+modules.forEach((m, mi) => {
+  const article = el('article');
+  article.append(el('h2', m.title), el('p', m.intro));
+  m.items.forEach((item, qi) => {
+    const group = el('fieldset');
+    const id = mi + '-' + qi;
+    group.append(el('legend', item[0]));
+    item[1].forEach((option, oi) => {
+      const label = el('label');
+      const radio = el('input');
+      radio.type = 'radio';
+      radio.name = id;
+      radio.value = String(oi);
+      label.append(radio, el('span',option));
+      group.append(label);
+    });
+    const fb = el('p'); fb.className = 'feedback'; fb.id = 'feedback-' + id;
+    group.setAttribute('aria-describedby', fb.id);
+    messages.set(id, fb);
+    group.append(fb);
+    article.append(group);
+  });
+  host.append(article);
+});
+quiz.hidden = false;
+quiz.addEventListener('submit', ev => {
+  ev.preventDefault();
+  const answers = Object.fromEntries(Array.from(new FormData(quiz), ([k, v]) => [k, Number(v)]));
+  const result = evaluateAnswers(answers);
+  const counts = {correct:0, incorrect:0, blank:0};
+  result.forEach(row => {
+    counts[row.status]++;
+    const prefix = {correct:'Correta.',incorrect:'Revise esta escolha.',blank:'Não respondida.'}[row.status];
+    messages.get(row.id).textContent = prefix + (row.status === 'blank' ? '' : ' ' + row.explanation);
+  });
+  summary.textContent = counts.correct + ' de ' + result.length + ' corretas · ' + counts.incorrect + ' para revisar · ' + counts.blank + ' não respondidas.';
+  summary.focus();
+});
+quiz.addEventListener('reset', () => {
+  for (const message of messages.values()) message.textContent = '';
+  summary.textContent = '';
+});
+</script>
+</main></body></html>
